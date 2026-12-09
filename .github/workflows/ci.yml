@@ -18,3 +18,5 @@ jobs:
       - run: npm ci
       - run: npx astro check
       - run: npm run build
+      - run: test -f dist/news-data/newsml.xml
+      - run: npm test

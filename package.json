@@ -5,9 +5,10 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/emit-newsml.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node --test \"tests/**/*.test.mjs\""
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
@@ -24,6 +25,9 @@
     "vue": "^3.5.13"
   },
   "devDependencies": {
+    "js-yaml": "^5.5.1",
+    "marked": "^18.4.1",
+    "newsmlg2": "^0.2.1",
     "typescript": "^5.6.3"
   },
   "engines": {

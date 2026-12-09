@@ -1,0 +1,5 @@
+id: etassia
+name: Etassia
+base: https://www.etassia.org
+contentDir: src/pages/blog
+outDir: dist/news-data

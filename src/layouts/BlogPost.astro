@@ -1,0 +1,43 @@
+---
+import Layout from './Layout.astro'
+
+interface Props {
+  frontmatter: {
+    title?: string
+    description?: string
+    date?: string
+    authors?: string[]
+  }
+}
+
+const { frontmatter } = Astro.props
+const formattedDate = frontmatter.date
+  ? new Date(frontmatter.date).toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+  : undefined
+---
+<Layout
+  title={frontmatter.title ? `${frontmatter.title} — Etassia` : 'Etassia'}
+  description={frontmatter.description}
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-14 prose">
+    <header class="mb-10">
+      <p class="block-label">
+        <a href="/blog" class="!no-underline text-graphite dark:text-graphite-dark hover:text-pen dark:hover:text-pen-dark">Blog</a>
+        {formattedDate && <span> &middot; {formattedDate}</span>}
+        {frontmatter.authors?.length ? <span> &middot; {frontmatter.authors.join(', ')}</span> : null}
+      </p>
+      {frontmatter.title && <h1 class="display !mt-3 text-4xl leading-tight">{frontmatter.title}</h1>}
+      {frontmatter.description && (
+        <p class="!text-lg !mt-5 leading-relaxed text-ink-soft dark:text-ink-soft-dark border-l-2 border-pen dark:border-pen-dark pl-4">
+          {frontmatter.description}
+        </p>
+      )}
+    </header>
+    <slot />
+  </article>
+</Layout>
