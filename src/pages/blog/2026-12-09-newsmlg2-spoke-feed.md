@@ -4,12 +4,22 @@ date: 2026-12-09
 authors:
   - Etassia Team
 
-title: "Etassia: diagrams from text, in pure Ruby"
-description: "A Ruby interpreter for diagram generation languages — Mermaid in, SVG out — with Rust, Python, and TypeScript ports."
+
+title: "Etassia: SVG diagrams from Mermaid, interpreted in pure Ruby"
+description: "A pure Ruby interpreter of diagram generation languages — Mermaid in, SVG out — with Rust, Python, and TypeScript ports."
 ---
 
-Diagram-as-code tools usually drag a runtime with them. Etassia is a pure Ruby interpreter for diagram generation languages — starting with Mermaid — that renders SVG directly: no JavaScript runtime, no headless browser, no Python sidecar.
+Diagram-as-code tools carry a rendering cost that is rarely stated: producing
+one SVG commonly requires a JavaScript runtime and a headless browser. Etassia
+is a pure Ruby interpreter of diagram generation languages, supporting
+Mermaid, that renders SVG directly within a process that the caller already
+operates.
 
-The implementation semantic is single and shared: the Ruby reference generates the conformance vectors, and the Rust, Python, and TypeScript ports vendor them at a pinned ref, each running its own parity CI.
+The Ruby reference implementation generates the conformance
+vectors, and the Rust, Python, and TypeScript ports vendor those vectors at
+pinned refs, each running its own parity integration, so that one
+implementation semantic is maintained across four runtimes.
 
-Etassia is developed under the [etassia organization](https://github.com/etassia); the gem is on RubyGems and the grammar sources are in the repository.
+Etassia is
+developed under the etassia organization; the gem is published on RubyGems,
+and the grammar sources are available in the repository.
