@@ -1,5 +1,5 @@
 ---
-layout: ../../layouts/BlogPostLayout.astro
+layout: ../../layouts/BlogPost.astro
 date: 2026-12-09
 authors:
   - Etassia Team
