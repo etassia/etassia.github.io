@@ -102,4 +102,23 @@ describe("NewsML-G2 spoke emission", () => {
       );
     }
   });
+
+  it("excludes internal network-membership posts and features the product launch post", () => {
+    const internalSlug = "2026-12-09-newsmlg2-spoke-feed";
+    assert.ok(!existsSync(join(POSTS_DIR, `${internalSlug}.md`)));
+    assert.ok(!existsSync(join("dist", "blog", internalSlug)));
+    assert.ok(!existsSync(join(OUT_DIR, "articles", internalSlug)));
+
+    const feedXml = readFileSync(join(OUT_DIR, "newsml.xml"), "utf8");
+    assert.ok(!feedXml.includes("newsmlg2-spoke-feed"));
+
+    const firstHeadline = feedXml.match(/<headline>([^<]+)<\/headline>/)?.[1] ?? "";
+    assert.match(firstHeadline, /^Etassia:/);
+    assert.ok(feedXml.includes(`${BASE_URL}/blog/2026-12-09-introducing-etassia`));
+
+    const listingHtml = readFileSync(join("dist", "blog", "index.html"), "utf8");
+    assert.ok(!listingHtml.includes("newsmlg2-spoke-feed"));
+    assert.ok(listingHtml.includes("Etassia: diagram rendering in-process, byte-identical across runtimes"));
+    assert.ok(listingHtml.includes("Mermaid and PlantUML"));
+  });
 });
