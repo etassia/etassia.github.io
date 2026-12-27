@@ -60,12 +60,13 @@ describe("NewsML-G2 spoke emission", () => {
     const newsItems = feedXml.match(/<newsItem\b/g) ?? [];
     assert.strictEqual(newsItems.length, posts.length);
 
-    // 3. Every canonical equals https://www.etassia.org/blog/<date>-<slug>
-    //    and matching built page dist/blog/<date>-<slug>/index.html exists
+    // 3. Every canonical equals https://www.etassia.org/blog/<date>-<slug>/
+    //    (the page's final URL, no redirect) and matching built page
+    //    dist/blog/<date>-<slug>/index.html exists
     const canonicals = [...feedXml.matchAll(/<link\s+rel="irel:canonical"\s+href="([^"]+)"/g)].map(
       (m) => m[1],
     );
-    const expectedCanonicals = posts.map((p) => `${BASE_URL}/blog/${p.id}`);
+    const expectedCanonicals = posts.map((p) => `${BASE_URL}/blog/${p.id}/`);
     assert.deepStrictEqual(canonicals.slice().sort(), expectedCanonicals.slice().sort());
 
     for (const post of posts) {
@@ -114,7 +115,7 @@ describe("NewsML-G2 spoke emission", () => {
 
     const firstHeadline = feedXml.match(/<headline>([^<]+)<\/headline>/)?.[1] ?? "";
     assert.match(firstHeadline, /^Etassia:/);
-    assert.ok(feedXml.includes(`${BASE_URL}/blog/2026-12-09-introducing-etassia`));
+    assert.ok(feedXml.includes(`${BASE_URL}/blog/2026-12-09-introducing-etassia/`));
 
     const listingHtml = readFileSync(join("dist", "blog", "index.html"), "utf8");
     assert.ok(!listingHtml.includes("newsmlg2-spoke-feed"));
