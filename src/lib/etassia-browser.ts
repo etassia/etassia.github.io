@@ -72,7 +72,7 @@ export async function loadEngine(url = '/etassia.wasm'): Promise<void> {
   if (!response.ok) {
     throw new Error(`cannot fetch the etassia engine at ${url}: HTTP ${response.status}`)
   }
-  // Streaming compilation starts translating while the 8 MB module is still
+  // Streaming compilation starts translating while the wasm module is still
   // in flight; the non-streaming path remains for servers without the
   // application/wasm content type.
   const { instance: instantiated } =
