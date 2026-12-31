@@ -325,7 +325,7 @@ export const NATIVE_COUNT = samples.filter((s) => s.native).length
 /** Detector keywords, including the family keywords graph, flowchart-elk and the five C4 kinds. */
 export const DETECTED_KEYWORD_COUNT = 31
 
-export const GOLDEN_CASE_COUNT = 1206
+export const GOLDEN_CASE_COUNT = 1923
 
 import { createHash } from 'node:crypto'
 

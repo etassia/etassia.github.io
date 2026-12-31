@@ -20,7 +20,9 @@ import Playground from '../islands/Playground.vue'
         modification. The output re-renders 250 milliseconds after the last keystroke.
       </p>
       <p class="mt-4 leading-relaxed text-ink-soft dark:text-ink-soft-dark">
-        The boundary of the browser build is the boundary of its native renderer set. A source
+        Every render in the playground is the same bytes the other runtimes emit for the same
+        source and version triple. The boundary of the browser build is the boundary of its native
+        renderer set. A source
         whose diagram type has no native renderer in the browser build reports the Unported
         condition in the output panel, together with a statement of what a runtime binding does
         with it; the full list of native and unported types is on the

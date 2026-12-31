@@ -1,0 +1,193 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { GOLDEN_CASE_COUNT, NATIVE_COUNT, DETECTED_KEYWORD_COUNT } from '../data/samples'
+
+const pillars = [
+  {
+    title: 'Reproducible by contract',
+    body: 'A drawing is a pure function of its source and the version triple (document, layout engine, renderer). The ABI reports the triple as JSON; pin it and rebuild the exact bytes later.',
+  },
+  {
+    title: 'One engine, four runtimes',
+    body: 'Ruby is the reference oracle, Rust is the native engine, Python and WebAssembly are bindings over one C ABI. All four are held to byte-identical output on the golden corpus.',
+  },
+  {
+    title: 'Publishing-grade output',
+    body: 'Static SVG 1.2 validated against the Metanorma svg_conform profile, with accessibility metadata built in — no browser, no JVM, no repair pass.',
+  },
+  {
+    title: 'Standards-first interchange',
+    body: 'DIM 0.1 is a versioned boundary between model tools and rendering. A schema tool emits semantics once; Etassia owns layout and SVG.',
+  },
+]
+
+const problems = [
+  {
+    title: 'Diagram drift breaks review',
+    body: 'When the same source renders differently in two pipelines, a changed figure has no attributable cause. Reviewers cannot tell an intended edit from a renderer difference.',
+  },
+  {
+    title: 'Toolchain coupling breaks builds',
+    body: 'Shelling out to a headless browser or JVM adds a process, an install surface, and machine-dependent behavior to every pipeline that publishes a document.',
+  },
+  {
+    title: 'Standards and accessibility are afterthoughts',
+    body: 'Figures in standards, audit packs and PDF/UA documents need a document-valid SVG, an accessible name and description, and a provenance record — not just a screenshot-grade drawing.',
+  },
+]
+
+const proof = [
+  { claim: 'Byte-identical across runtimes', how: `${GOLDEN_CASE_COUNT.toLocaleString('en-US')} golden cases compare Ruby, Rust, Python, and TypeScript bytes.` },
+  { claim: 'Publishable SVG', how: 'Shipped examples and renderable corpus cases validate against svg_conform with the :metanorma profile.' },
+  { claim: 'Accessible figures', how: 'role="img", aria-labelledby / aria-describedby, and <title>/<desc> from accTitle/accDescr.' },
+  { claim: 'Provenance', how: 'etassia_version returns document, elkr layout version and algorithm, and renderer runtime version.' },
+  { claim: 'One boundary', how: 'etassia_render, etassia_render_dim, etassia_detect, etassia_version — one C ABI for all bindings.' },
+]
+
+const useCases = [
+  {
+    title: 'Standards & specification publishing',
+    body: 'Pin the triple in CI, rebuild ballot and final documents to the same bytes, and embed SVG 1.2 that satisfies the Metanorma conformance profile.',
+  },
+  {
+    title: 'Docs-as-code & static sites',
+    body: 'Render Mermaid and PlantUML inside Ruby, Python, Node, or a build container without a browser or JVM. Identical output in preview and production.',
+  },
+  {
+    title: 'Multi-language platforms',
+    body: 'One engine behind services written in different languages: the Python binding and the Rust service produce the same bytes for the same diagram.',
+  },
+  {
+    title: 'Model-driven documentation',
+    body: 'Emit DIM 0.1 from XML Schema, JSON Schema, UML or EXPRESS tooling and let deterministic ELK placement and one renderer own the picture.',
+  },
+]
+
+const boundaries = [
+  'Output is static SVG; PNG and PDF conversion belongs to the surrounding publication pipeline.',
+  'Click callbacks are never executed; href links are emitted.',
+  'Mermaid coverage is broad (24 types end to end). PlantUML families ship opt-in and are expanding toward reference-corpus parity.',
+  'Cross-OS byte identity is pinned per platform until host libm behavior is unified; the version triple and platform identify a build.',
+]
+---
+<Layout
+  title="Why Etassia — deterministic diagrams for standards-grade documentation"
+  description="Reproducible by contract, one engine across four runtimes, publishing-grade SVG and a standards-first interchange model: the case for Etassia."
+>
+  <article class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <header class="max-w-4xl">
+      <p class="block-label">Why Etassia</p>
+      <h1 class="display mt-3 text-4xl sm:text-5xl leading-tight">Diagrams that can be trusted like code.</h1>
+      <p class="mt-6 text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+        Most diagram tools optimize for a screenshot. Etassia optimizes for the document record:
+        the same source, at the same version triple, renders to the same accessible, conformant
+        SVG bytes on every runtime — and you can prove which versions produced it.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/playground" class="btn btn-primary">Open the playground</a>
+        <a href="/compare" class="btn btn-secondary">Compare engines</a>
+      </div>
+    </header>
+
+    <section class="mt-16">
+      <p class="block-label">The problem</p>
+      <h2 class="display mt-2 text-3xl">A figure that changes without its source is a defect.</h2>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {problems.map((problem) => (
+          <article class="plate p-6">
+            <h3 class="display text-xl leading-snug">{problem.title}</h3>
+            <p class="mt-3 leading-relaxed text-ink-soft dark:text-ink-soft-dark text-[0.95rem]">{problem.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <p class="block-label">The Etassia promise</p>
+      <h2 class="display mt-2 text-3xl">Deterministic diagrams as build artifacts.</h2>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {pillars.map((pillar) => (
+          <article class="border-t-2 border-pen dark:border-pen-dark pt-5">
+            <h3 class="display text-xl">{pillar.title}</h3>
+            <p class="mt-3 leading-relaxed text-ink-soft dark:text-ink-soft-dark">{pillar.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <p class="block-label">Evidence</p>
+      <h2 class="display mt-2 text-3xl">Claims backed by checks, not adjectives.</h2>
+      <div class="plate mt-6 overflow-x-auto">
+        <table class="w-full text-sm min-w-[38rem]">
+          <caption class="sr-only">Etassia guarantees and how each is enforced</caption>
+          <thead>
+            <tr class="border-b border-ink dark:border-ink-dark text-left">
+              <th class="py-3 px-4 block-label !tracking-[0.12em]">Guarantee</th>
+              <th class="py-3 px-4 block-label !tracking-[0.12em]">How it is enforced</th>
+            </tr>
+          </thead>
+          <tbody class="font-serif">
+            {proof.map((row) => (
+              <tr class="border-b border-rule dark:border-rule-dark last:border-b-0 align-top">
+                <td class="py-3 px-4 font-medium whitespace-nowrap">{row.claim}</td>
+                <td class="py-3 px-4 text-ink-soft dark:text-ink-soft-dark leading-relaxed">{row.how}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <p class="block-label">Use cases</p>
+      <h2 class="display mt-2 text-3xl">Where Etassia wins.</h2>
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {useCases.map((useCase) => (
+          <article class="plate p-6">
+            <h3 class="display text-lg leading-snug">{useCase.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-soft dark:text-ink-soft-dark">{useCase.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="plate p-6">
+        <p class="block-label">Scope today</p>
+        <h2 class="display mt-2 text-2xl">Honest boundaries.</h2>
+        <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-soft dark:text-ink-soft-dark list-disc pl-5">
+          {boundaries.map((line) => <li>{line}</li>)}
+        </ul>
+      </div>
+      <div class="plate p-6">
+        <p class="block-label">Coverage</p>
+        <h2 class="display mt-2 text-2xl">Broad syntax, same contract.</h2>
+        <p class="mt-3 leading-relaxed text-ink-soft dark:text-ink-soft-dark text-sm">
+          The detector recognizes {DETECTED_KEYWORD_COUNT} Mermaid diagram keywords; the current Rust
+          catalogue renders {NATIVE_COUNT} Mermaid types natively, with unsupported types returned
+          through an explicit Unported condition. PlantUML families travel through the same notation
+          registry, and DIM extends the same engine to model-derived diagrams.
+        </p>
+        <a href="/syntax" class="mt-4 inline-block text-sm font-medium text-pen dark:text-pen-dark underline underline-offset-4">Browse the syntax catalogue &rarr;</a>
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <div class="plate p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="block-label">Next step</p>
+          <h2 class="display mt-2 text-2xl">Put a reproducible diagram in your pipeline.</h2>
+          <p class="mt-3 leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+            Try the WebAssembly build in the playground, or install the package for your runtime and
+            read the version triple from the ABI.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="/playground" class="btn btn-primary">Open the playground</a>
+          <a href="/compare" class="btn btn-secondary">Compare engines</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
