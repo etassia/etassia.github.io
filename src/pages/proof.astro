@@ -1,0 +1,126 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { GOLDEN_CASE_COUNT, CONFORMANCE_CASE_COUNT, MERMAID_VALID_CASE_COUNT, PLANTUML_KIND_COUNT, PLANTUML_ORACLE_VALID_COUNT } from '../data/samples'
+
+const triple = `{
+  "document": "0.1",
+  "layout_engine": "elkr",
+  "layout_engine_version": "0.2.0",
+  "algorithm": "layered",
+  "renderer": "etassia",
+  "renderer_version": "0.2.1",
+  "runtime": "rust",
+  "triple": {
+    "document": "0.1",
+    "layout_engine": { "name": "elkr", "version": "0.2.0", "algorithm": "layered" },
+    "renderer": { "name": "etassia", "version": "0.2.1", "runtime": "rust" }
+  }
+}`
+
+const stats = [
+  { value: GOLDEN_CASE_COUNT.toLocaleString('en-US'), label: 'golden-corpus cases compared byte-for-byte across Ruby, Rust, Python and TypeScript' },
+  { value: `${CONFORMANCE_CASE_COUNT.toLocaleString('en-US')}/${CONFORMANCE_CASE_COUNT.toLocaleString('en-US')}`, label: 'svg_conform :metanorma cases conformant' },
+  { value: `${MERMAID_VALID_CASE_COUNT.toLocaleString('en-US')}/${MERMAID_VALID_CASE_COUNT.toLocaleString('en-US')}`, label: 'Mermaid valid corpus cases passing' },
+  { value: `${PLANTUML_ORACLE_VALID_COUNT}/${PLANTUML_ORACLE_VALID_COUNT}`, label: `PlantUML oracle-valid cases passing across ${PLANTUML_KIND_COUNT} kinds` },
+]
+
+const fields = [
+  { name: 'document', meaning: 'The DIM document/interchange version the engine speaks (0.1).' },
+  { name: 'layout_engine / algorithm', meaning: 'The layout crate and algorithm used to place nodes and route edges (elkr 0.2.0, layered).' },
+  { name: 'renderer / runtime', meaning: 'The rendering engine version and the runtime that produced the bytes.' },
+]
+---
+<Layout
+  title="Proof — Etassia reproducibility receipt"
+  description="The Etassia reproducibility contract: golden corpus, conformance cases, version triple, and byte-identical output across Ruby, Rust, Python and TypeScript."
+>
+  <article class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <header class="max-w-4xl">
+      <p class="block-label">Proof</p>
+      <h1 class="display mt-3 text-4xl sm:text-5xl leading-tight">Reproducibility you can inspect.</h1>
+      <p class="mt-6 text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+        Etassia does not ask you to trust a screenshot. The reproducibility contract is checked
+        in public: golden-case byte equality, conformance cases, and a version triple reported by
+        the ABI and printed by <code class="font-mono text-sm">etassia version</code>.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/get-started" class="btn btn-primary">Pin it in your pipeline</a>
+        <a href="/conformance" class="btn btn-secondary">Conformance</a>
+      </div>
+    </header>
+
+    <section class="mt-12" aria-label="Scoreboard">
+      <div class="dimension-rule" aria-hidden="true"></div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 mt-6">
+        {stats.map((stat) => (
+          <div class="border-l-2 border-pen dark:border-pen-dark pl-4">
+            <p class="display text-3xl">{stat.value}</p>
+            <p class="mt-1 text-sm leading-relaxed text-graphite dark:text-graphite-dark">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div>
+        <p class="block-label">The contract</p>
+        <h2 class="display mt-2 text-3xl">Same source. Same triple. Same bytes.</h2>
+        <p class="mt-4 leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+          A rendered diagram is a function of its source and three versions together: the
+          document/interchange version, the layout engine and algorithm, and the renderer
+          runtime. Pin the triple in your build manifest; when the source is unchanged, the
+          drawing rebuilds identically.
+        </p>
+        <ul class="mt-6 space-y-4">
+          {fields.map((field) => (
+            <li class="border-t border-rule dark:border-rule-dark pt-3">
+              <p class="font-mono text-sm text-pen dark:text-pen-dark">{field.name}</p>
+              <p class="mt-1 text-sm leading-relaxed text-ink-soft dark:text-ink-soft-dark">{field.meaning}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5 text-xs leading-relaxed text-graphite dark:text-graphite-dark">
+          Cross-OS byte identity is pinned per platform: host libm differences can move
+          coordinates between macOS, Linux and Windows, so the platform is part of a pinned
+          build environment.
+        </p>
+      </div>
+      <div class="min-w-0">
+        <p class="block-label">ABI query</p>
+        <h2 class="display mt-2 text-2xl">etassia_version</h2>
+        <pre class="plate mt-4 p-4 text-xs leading-relaxed overflow-x-auto"><code>{triple}</code></pre>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+          The same JSON is available through the C ABI, wasm exports, Ruby and Python bindings,
+          and the TypeScript wrapper. <code class="font-mono">etassia version</code> prints it
+          beside the gem version.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-14">
+      <p class="block-label">How it is checked</p>
+      <h2 class="display mt-2 text-3xl">No unverified claims.</h2>
+      <div class="plate mt-6 overflow-x-auto">
+        <table class="w-full text-sm min-w-[40rem]">
+          <caption class="sr-only">Etassia proof checks</caption>
+          <thead>
+            <tr class="border-b border-ink dark:border-ink-dark text-left">
+              <th class="py-3 px-4 block-label !tracking-[0.12em]">Check</th>
+              <th class="py-3 px-4 block-label !tracking-[0.12em]">What it proves</th>
+            </tr>
+          </thead>
+          <tbody class="font-serif">
+            <tr class="border-b border-rule dark:border-rule-dark align-top"><td class="py-3 px-4 font-medium whitespace-nowrap">Golden corpus</td><td class="py-3 px-4 text-ink-soft dark:text-ink-soft-dark">Every natively supported Mermaid type matches the reference bytes; Python and TypeScript suites reuse the same corpus.</td></tr>
+            <tr class="border-b border-rule dark:border-rule-dark align-top"><td class="py-3 px-4 font-medium whitespace-nowrap">svg_conform :metanorma</td><td class="py-3 px-4 text-ink-soft dark:text-ink-soft-dark">Shipped examples, fixtures and renderable corpus cases validate against the Metanorma profile.</td></tr>
+            <tr class="border-b border-rule dark:border-rule-dark align-top"><td class="py-3 px-4 font-medium whitespace-nowrap">PlantUML oracle</td><td class="py-3 px-4 text-ink-soft dark:text-ink-soft-dark">PlantUML scoreboard cases compare against pinned oracle-valid expectations.</td></tr>
+            <tr class="align-top"><td class="py-3 px-4 font-medium whitespace-nowrap">Native parity</td><td class="py-3 px-4 text-ink-soft dark:text-ink-soft-dark">Ruby and Rust output are compared for option-bearing renders, DIM, accessibility and link metadata.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs leading-relaxed text-graphite dark:text-graphite-dark">
+        Counts reflect the checked-in scoreboards on main as of 2026-12-31. See
+        <a href="/conformance" class="underline underline-offset-2">Conformance</a> for scope and limits.
+      </p>
+    </section>
+  </article>
+</Layout>

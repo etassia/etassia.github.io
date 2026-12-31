@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { CONFORMANCE_CASE_COUNT, GOLDEN_CASE_COUNT } from '../data/samples'
+---
+<Layout
+  title="Conformance — Etassia SVG Tiny 1.2 and Metanorma profile"
+  description="Etassia emits static SVG Tiny 1.2 validated against the svg_conform :metanorma profile, with accessibility metadata and a stated scope for standards publishing."
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-14 prose">
+    <p class="block-label">Conformance</p>
+    <h1 class="display !mt-3 text-4xl leading-tight">Built for publication pipelines.</h1>
+    <p class="!text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+      Etassia emits static <strong>SVG Tiny 1.2</strong> (<code>version="1.2" baseProfile="tiny"</code>)
+      — the W3C SVG Tiny 1.2 Recommendation, not a claim of a full SVG 1.2 Recommendation —
+      and validates its output against the Metanorma <code>svg_conform</code> profile.
+    </p>
+
+    <h2>What is checked</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><code>svg_conform</code> <code>:metanorma</code> profile</td><td>{CONFORMANCE_CASE_COUNT.toLocaleString('en-US')}/{CONFORMANCE_CASE_COUNT.toLocaleString('en-US')} conformant in <code>scoreboard/conformance.json</code></td></tr>
+        <tr><td>Golden byte parity</td><td>{GOLDEN_CASE_COUNT.toLocaleString('en-US')} cases compared across runtimes</td></tr>
+        <tr><td>Accessibility metadata</td><td><code>role="img"</code>, <code>aria-labelledby</code>/<code>aria-describedby</code>, <code>&lt;title&gt;</code>/<code>&lt;desc&gt;</code> from <code>accTitle</code>/<code>accDescr</code></td></tr>
+        <tr><td>Static SVG only</td><td>No scripts, no <code>foreignObject</code> dependency, no viewer font requirement for geometry</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Standards context</h2>
+    <p>
+      For accessible publishing, the relevant legal and standards baseline is WCAG 2.2 AA
+      (ISO/IEC 40500:2025) and EN 301 549 V4.1.1, with PDF/UA-2 (ISO 14289-2:2024) for tagged PDF
+      output. SVG 2 is a Candidate Recommendation snapshot (2026-10-06), and SVG-AAM /
+      Graphics-ARIA remain Working Drafts; Etassia stays on SVG Tiny 1.2 as its byte-stable
+      output baseline and tracks SVG 2 readiness separately.
+    </p>
+    <p>
+      PDF/UA-2 conformance applies to the PDF wrapper a publishing pipeline produces; Etassia
+      supplies the SVG figure and its accessible name/description so that wrapper can carry the
+      correct structure. Etassia does not convert SVG to PDF itself.
+    </p>
+
+    <h2>What is explicitly not claimed</h2>
+    <ul>
+      <li>No claim that SVG Tiny 1.2 output is a full SVG 2 implementation.</li>
+      <li>No claim that an SVG alone makes a PDF/UA-2 conformant document.</li>
+      <li>No cross-OS byte-identity claim beyond the pinned platform and version triple.</li>
+      <li>PlantUML and DOT cover documented subsets; see <a href="/syntax">Syntax</a> and <a href="/compare">Compare</a>.</li>
+    </ul>
+
+    <p class="!mt-8">
+      <a href="/proof" class="text-pen dark:text-pen-dark underline underline-offset-2">See the reproducibility proof</a>
+      or <a href="/accessibility" class="text-pen dark:text-pen-dark underline underline-offset-2">read the accessibility model</a>.
+    </p>
+  </article>
+</Layout>

@@ -327,6 +327,16 @@ export const DETECTED_KEYWORD_COUNT = 31
 
 export const GOLDEN_CASE_COUNT = 1923
 
+/** Conformant cases in scoreboard/conformance.json (svg_conform :metanorma). */
+export const CONFORMANCE_CASE_COUNT = 1725
+
+/** Mermaid valid corpus cases passing. */
+export const MERMAID_VALID_CASE_COUNT = 1590
+
+/** PlantUML kinds and oracle-valid cases passing. */
+export const PLANTUML_KIND_COUNT = 15
+export const PLANTUML_ORACLE_VALID_COUNT = 283
+
 import { createHash } from 'node:crypto'
 
 /**

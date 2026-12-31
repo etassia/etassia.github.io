@@ -19,8 +19,8 @@ const pillars = [
     kicker: '01 · Reproducible by contract',
     title: 'Pin the triple. Rebuild the exact bytes.',
     body: 'Every drawing is a function of its source and the (document, layout engine, renderer) version triple. Query the triple through the ABI, pin it, and a build years later produces the same SVG.',
-    href: '/why',
-    link: 'Read the contract',
+    href: '/proof',
+    link: 'Inspect the proof',
   },
   {
     kicker: '02 · One engine, four runtimes',
@@ -33,15 +33,15 @@ const pillars = [
     kicker: '03 · Publishing-grade output',
     title: 'SVG that belongs in a standards document.',
     body: 'Static SVG 1.2 validated against the Metanorma svg_conform profile, with role="img", ARIA references, <title>/<desc> from accTitle/accDescr, and clickable links. No browser, no headless Chromium, no repair pass.',
-    href: '/why',
-    link: 'Why publishing teams choose Etassia',
+    href: '/conformance',
+    link: 'See conformance and accessibility',
   },
   {
     kicker: '04 · Standards-first interchange',
     title: 'DIM separates models from drawings.',
     body: 'Schema and model tools emit a Diagram Interchange Model document once; Etassia lays it out with deterministic ELK algorithms and renders it. The tool that owns the model never owns a renderer.',
-    href: '/syntax',
-    link: 'Explore DIM-backed rendering',
+    href: '/use-cases#model-tools',
+    link: 'Explore model-driven use cases',
   },
 ]
 
@@ -88,9 +88,9 @@ const runtimes = [
       Turn diagrams into reproducible build artifacts.
     </h1>
     <p class="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
-      Etassia renders Mermaid and PlantUML sources to static, accessible, standards-conformant SVG —
-      with <strong class="text-ink dark:text-ink-dark">byte-identical output on Ruby, Rust, Python, and TypeScript</strong>,
-      and no browser or JVM in your build. Pin the version triple and the drawing rebuilds to the same bytes years later.
+      Etassia renders Mermaid, PlantUML, DOT and model-derived DIM to static, accessible,
+      standards-conformant SVG — with <strong class="text-ink dark:text-ink-dark">byte-identical output on Ruby, Rust, Python, and TypeScript</strong>,
+      a version triple that makes every drawing reproducible, and no browser or JVM in your build.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href="/playground" class="btn btn-primary">Open the playground</a>
@@ -101,7 +101,7 @@ const runtimes = [
     <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-graphite dark:text-graphite-dark" aria-label="Product guarantees">
       <li>&#10003; Byte-identical across 4 runtimes</li>
       <li>&#10003; No browser or headless Chromium</li>
-      <li>&#10003; SVG 1.2 / Metanorma profile</li>
+      <li>&#10003; SVG Tiny 1.2 / Metanorma profile</li>
       <li>&#10003; Accessible title, desc, ARIA</li>
       <li>&#10003; Version-triple query in the ABI</li>
     </ul>
