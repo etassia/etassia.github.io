@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+<Layout
+  title="MCP server and agent workflow — Etassia"
+  description="Verify diagrams deterministically with the etassia-mcp stdio server, render/detect/version/hash/diff tools and a reusable agent skill."
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-14 prose">
+    <p class="block-label">Agents</p>
+    <h1 class="display !mt-3 text-4xl leading-tight">Deterministic diagram verification for agents.</h1>
+    <p class="!text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+      <code>etassia-mcp</code> is a local stdio JSON-RPC 2.0 server shipped with the Ruby gem.
+      It lets an agent render, inspect and verify diagram bytes without executing diagram source
+      as code.
+    </p>
+
+    <h2>Tools</h2>
+    <ul>
+      <li><code>render</code> — render a Mermaid, PlantUML or DOT source to SVG text.</li>
+      <li><code>detect</code> — return the detected diagram type.</li>
+      <li><code>version</code> — return the version triple JSON.</li>
+      <li><code>hash</code> — return SHA-256 of a source or SVG string.</li>
+      <li><code>diff</code> — render a source and compare it with expected SVG bytes.</li>
+    </ul>
+
+    <h2>Local setup</h2>
+<pre><code>gem install etassia
+etassia-mcp</code></pre>
+    <p>
+      The server exchanges newline-delimited JSON-RPC messages on stdin/stdout and supports
+      <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code> and the
+      <code>notifications/initialized</code> / <code>notifications/cancelled</code> notifications.
+      The reusable agent skill lives at <code>docs/skills/etassia/SKILL.md</code> in the docs
+      repository.
+    </p>
+
+    <h2>Verify, then write</h2>
+    <p>
+      An agent should render once, record the version triple and SVG hash, and re-render on the
+      same pinned engine before writing a figure into a document tree. No callbacks, shell commands
+      or network access are executed from diagram source.
+    </p>
+
+    <p class="!mt-8">
+      <a href="/playground" class="text-pen dark:text-pen-dark underline underline-offset-2">Open the playground</a>
+      &middot; <a href="/proof" class="text-pen dark:text-pen-dark underline underline-offset-2">Proof</a>
+      &middot; <a href="/security" class="text-pen dark:text-pen-dark underline underline-offset-2">Security</a>
+    </p>
+  </article>
+</Layout>

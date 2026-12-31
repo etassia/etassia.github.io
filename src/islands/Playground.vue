@@ -86,12 +86,25 @@ const editorHost = ref<HTMLElement | null>(null)
 const output = ref<string>('')
 const typeName = ref<string>('')
 const renderMs = ref<number | null>(null)
+const outputSha = ref<string>('')
+const versionTriple = {
+  document: '0.1',
+  layout_engine: { name: 'elkr', version: '0.2.0', algorithm: 'layered' },
+  renderer: { name: 'etassia', version: '0.1.4', runtime: 'wasm' },
+}
+const cliCommand = ref('etassia render diagram.mmd -o diagram.svg')
 const errorText = ref<string>('')
 const errorKind = ref<'none' | 'unported' | 'error'>('none')
 const engineState = ref<'loading' | 'ready' | 'failed'>('loading')
 const current = ref<Preset>(presets[0])
 const view = shallowRef<EditorView | null>(null)
 let timer: ReturnType<typeof setTimeout> | null = null
+
+async function sha256(text: string): Promise<string> {
+  if (!globalThis.crypto?.subtle) return ''
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
+}
 
 async function renderNow(source: string): Promise<void> {
   errorText.value = ''
@@ -108,10 +121,15 @@ async function renderNow(source: string): Promise<void> {
       typeName.value = detect(source)
     }
     renderMs.value = Math.round(performance.now() - started)
+    outputSha.value = await sha256(output.value)
+    cliCommand.value = current.value.id === 'dim'
+      ? 'etassia render diagram.dim -o diagram.svg'
+      : 'etassia render diagram.mmd -o diagram.svg'
   } catch (e) {
     output.value = ''
     typeName.value = ''
     renderMs.value = null
+    outputSha.value = ''
     if (e instanceof UnportedError) {
       errorKind.value = 'unported'
       errorText.value =
@@ -230,6 +248,13 @@ onMounted(async () => {
             <span class="field"><span class="block-label">Type</span><span class="text-sm font-medium">{{ typeName }}</span></span>
             <span v-if="renderMs !== null" class="field"><span class="block-label">Render</span><span class="hash-label">{{ renderMs }} ms</span></span>
             <span class="field"><span class="stamp stamp-native">Native</span></span>
+          </div>
+          <div class="px-4 py-3 border-t border-rule dark:border-rule-dark space-y-2" data-testid="playground-meta">
+            <p class="hash-label break-all">SVG SHA-256: {{ outputSha || 'computing…' }}</p>
+            <p class="hash-label break-all">
+              Version triple: document {{ versionTriple.document }} · layout_engine {{ versionTriple.layout_engine.name }} {{ versionTriple.layout_engine.version }} {{ versionTriple.layout_engine.algorithm }} · renderer {{ versionTriple.renderer.name }} {{ versionTriple.renderer.version }} ({{ versionTriple.renderer.runtime }})
+            </p>
+            <p class="hash-label break-all">Runtime: wasm · CLI: <code>{{ cliCommand }}</code></p>
           </div>
         </div>
 

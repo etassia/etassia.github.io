@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro'
+---
+<Layout title="Migrate from Kroki — Etassia" description="Self-host rendering decisions with Etassia instead of a Kroki HTTP service, preserving diagram source files.">
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-14 prose">
+    <p class="block-label">Migration guide</p>
+    <h1 class="display !mt-3 text-4xl leading-tight">Replacing Kroki with a local deterministic engine</h1>
+    <p class="!text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+      Move Kroki sources into Etassia without a browser or JVM in the build.
+    </p>
+    <h2>Adoption steps</h2>
+    <ol>
+      <li>Install the Ruby/Python/TypeScript binding or use the <code>etassia</code> CLI.</li>
+      <li>Point the renderer at your existing source files — no source rewrite is required for the supported common subset.</li>
+      <li>Commit rendered SVG beside sources and run the GitHub Action with <code>check: "true"</code> so byte drift fails CI.</li>
+    </ol>
+    <h2>Byte-diff receipt</h2>
+    <p>Record the version triple and SVG hashes for the migrated files:</p>
+<pre><code>etassia version
+etassia render diagram.mmd -o diagram.svg
+sha256sum diagram.svg
+etassia render diagram.mmd -o /tmp/render.svg
+cmp diagram.svg /tmp/render.svg</code></pre>
+    <p>The Action manifest also records source SHA-256, SVG SHA-256 and the version triple for each rendered file.</p>
+    <p class="!mt-8">
+      <a href="/compare" class="text-pen dark:text-pen-dark underline underline-offset-2">Compare engines</a>
+      &middot; <a href="/get-started" class="text-pen dark:text-pen-dark underline underline-offset-2">Get started</a>
+      &middot; <a href="/proof" class="text-pen dark:text-pen-dark underline underline-offset-2">Proof</a>
+    </p>
+  </article>
+</Layout>

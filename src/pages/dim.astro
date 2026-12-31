@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+<Layout
+  title="DIM 0.1 specification and emitter guide — Etassia"
+  description="The Diagram Interchange Model 0.1: schema, examples and emitter guidance for model-derived diagrams."
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-14 prose">
+    <p class="block-label">Interchange</p>
+    <h1 class="display !mt-3 text-4xl leading-tight">DIM 0.1: models in, deterministic SVG out.</h1>
+    <p class="!text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+      The Diagram Interchange Model is a JSON graph interchange between model-holding tools
+      (XML Schema, JSON Schema, UML/XMI, EXPRESS) and the Etassia engine. The model tool owns
+      semantics; Etassia owns layout and SVG.
+    </p>
+
+    <h2>Document shape</h2>
+    <p>A DIM document carries <code>dim: "0.1"</code>, a <code>notation</code> family name and an ELK JSON <code>graph</code> extended with node content blocks, edge labels/styles and provenance.</p>
+<pre><code>&#123;
+  "dim": "0.1",
+  "notation": "generic",
+  "graph": &#123;
+    "id": "root",
+    "layoutOptions": &#123; "elk.algorithm": "layered", "elk.direction": "RIGHT" &#125;,
+    "children": [
+      &#123; "id": "n1", "width": 140, "height": 60,
+        "content": [&#123; "kind": "label", "text": "Person", "role": "title" &#125;] &#125;
+    ],
+    "edges": []
+  &#125;
+&#125;</code></pre>
+
+    <h2>Specification, schema and examples</h2>
+    <ul>
+      <li><a href="https://github.com/etassia/docs/blob/main/dim/SPEC.md">DIM 0.1 specification</a></li>
+      <li><a href="https://github.com/etassia/docs/blob/main/dim/dim-0.1.schema.json">JSON Schema</a></li>
+      <li><a href="https://github.com/etassia/docs/blob/main/dim/CONFORMANCE.md">Conformance checklist</a></li>
+      <li><a href="https://github.com/etassia/docs/blob/main/emitter-guide.md">Emitter guide</a></li>
+      <li><a href="https://github.com/etassia/docs/tree/main/dim/examples">Worked examples: XML Schema, JSON Schema, UML/XMI, EXPRESS-G, C4</a></li>
+    </ul>
+
+    <h2>Emit and render</h2>
+<pre><code>etassia render diagram.dim -o diagram.svg</code></pre>
+    <p>DIM is rendered by the native engine and carries the same version triple and byte-identity contract as text notations.</p>
+
+    <p class="!mt-8">
+      <a href="/get-started" class="text-pen dark:text-pen-dark underline underline-offset-2">Get started</a>
+      &middot; <a href="/use-cases#model-tools" class="text-pen dark:text-pen-dark underline underline-offset-2">Model-driven toolchains</a>
+      &middot; <a href="/playground" class="text-pen dark:text-pen-dark underline underline-offset-2">Playground</a>
+    </p>
+  </article>
+</Layout>
