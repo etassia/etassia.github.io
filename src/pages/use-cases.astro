@@ -1,0 +1,165 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { GOLDEN_CASE_COUNT } from '../data/samples'
+
+const useCases = [
+  {
+    id: 'standards',
+    label: 'Standards & specifications',
+    title: 'Publish figures that survive ballots and reprints.',
+    body: 'Standards documents are rebuilt for working drafts, committee ballots and final publication. A figure whose bytes drift between builds makes review comparisons meaningless. Etassia pins every drawing to a version triple so the same source rebuilds to the same SVG.',
+    points: [
+      'Static SVG 1.2 validated against the Metanorma svg_conform profile',
+      'Accessible figures: role="img", ARIA references and title/desc from accTitle/accDescr',
+      'Version triple reported by the ABI and printed by etassia version',
+      'Mermaid, PlantUML and model-derived DIM views in one pipeline',
+    ],
+    action: 'Explore the syntax catalogue',
+    href: '/syntax',
+  },
+  {
+    id: 'regulated',
+    label: 'Regulated engineering & audit',
+    title: 'Diagrams as controlled, reproducible records.',
+    body: 'Audit packs, safety cases and technical files need figures that can be regenerated years later on a clean machine. Etassia is a self-contained engine with no browser or JVM dependency, suitable for air-gapped and hardened build environments.',
+    points: [
+      'No headless Chromium, no JavaScript runtime, no JVM in the build',
+      'Ruby, Rust, Python and WebAssembly runtimes behind one C ABI',
+      'Golden-corpus byte identity: 1,923 cases across runtimes',
+      'Offline-capable parser with checksummed grammar artifacts',
+    ],
+    action: 'Read the evidence',
+    href: '/why',
+  },
+  {
+    id: 'docs-as-code',
+    label: 'Docs-as-code & static sites',
+    title: 'Render diagrams in-process in your site build.',
+    body: 'Documentation pipelines written in Ruby, Python, Node or a Rust service can render Mermaid and PlantUML without shelling out to an external browser tool. Local preview and production builds produce the same bytes.',
+    points: [
+      'Drop-in packages for RubyGems, PyPI, npm and crates.io',
+      'Deterministic SVG output for preview and release builds',
+      'No external tool install or version drift on developer machines',
+      'Explicit Unported boundary with Ruby reference fallback',
+    ],
+    action: 'Open the playground',
+    href: '/playground',
+  },
+  {
+    id: 'platforms',
+    label: 'Multi-language platform teams',
+    title: 'One rendering contract across every language.',
+    body: 'When a Ruby service, a Python batch job and a TypeScript documentation site all draw the same architecture diagram, visual drift is a defect. Etassia keeps one engine behind thin bindings so every service produces identical SVG bytes.',
+    points: [
+      'Ruby reference oracle, Rust native engine, Python ctypes and wasm bindings',
+      'Golden corpus compares byte-for-byte across every runtime',
+      'One documented option surface: theme, notation, layout_engine, today, verbose',
+      'Version triple query lets services record exactly what rendered a figure',
+    ],
+    action: 'Compare engines',
+    href: '/compare',
+  },
+  {
+    id: 'model-tools',
+    label: 'Model-driven toolchains',
+    title: 'Keep the model in the tool that owns it.',
+    body: 'Schema and model tools already know the semantics of an XML Schema, JSON Schema, UML or EXPRESS model. DIM 0.1 gives them a versioned interchange boundary: emit the model once, let Etassia own deterministic layout and SVG rendering.',
+    points: [
+      'DIM 0.1 separates semantic content from presentation',
+      'Deterministic ELK-compatible placement in the Rust elkr crate',
+      'Renderable by the native runtime from JSON model documents',
+      'No second schema parser inside the diagram engine',
+    ],
+    action: 'Browse the syntax page',
+    href: '/syntax',
+  },
+]
+
+const outcomes = [
+  { before: 'Headless browser or JVM process in every build image', after: 'In-process engine; no browser or JVM' },
+  { before: 'Byte differences between preview and release builds', after: 'Same source + pinned triple = same bytes' },
+  { before: 'Unverified visual "looks close enough" parity', after: `${GOLDEN_CASE_COUNT.toLocaleString('en-US')} golden cases compared byte-for-byte` },
+  { before: 'Accessibility added after export', after: 'role, ARIA, title/desc emitted by the renderer' },
+  { before: 'Re-parsing models in the diagram tool', after: 'DIM boundary; model tools own semantics' },
+]
+---
+<Layout
+  title="Use cases — Etassia for standards, regulated docs, docs-as-code and model tools"
+  description="How teams use Etassia: standards publishing, regulated engineering, docs-as-code pipelines, multi-language platform teams, and model-driven toolchains."
+>
+  <article class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <header class="max-w-4xl">
+      <p class="block-label">Use cases</p>
+      <h1 class="display mt-3 text-4xl sm:text-5xl leading-tight">Built for teams whose diagrams are part of the record.</h1>
+      <p class="mt-6 text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+        Etassia turns diagram source into a reproducible artifact. Find the workflow closest to
+        yours, then start with the playground, the syntax catalogue, or the comparison against
+        the tools you already use.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/get-started" class="btn btn-primary">Get started</a>
+        <a href="/compare" class="btn btn-secondary">Compare engines</a>
+      </div>
+    </header>
+
+    <section class="mt-14" aria-label="Use cases by audience">
+      <div class="space-y-12">
+        {useCases.map((useCase) => (
+          <article id={useCase.id} class="plate p-6 sm:p-8 scroll-mt-24">
+            <p class="block-label">{useCase.label}</p>
+            <h2 class="display mt-2 text-2xl sm:text-3xl leading-snug">{useCase.title}</h2>
+            <p class="mt-4 max-w-3xl leading-relaxed text-ink-soft dark:text-ink-soft-dark">{useCase.body}</p>
+            <ul class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm leading-relaxed">
+              {useCase.points.map((point) => (
+                <li class="flex gap-2"><span class="text-pen dark:text-pen-dark" aria-hidden="true">&#10003;</span><span>{point}</span></li>
+              ))}
+            </ul>
+            <a href={useCase.href} class="mt-6 inline-block text-sm font-medium text-pen dark:text-pen-dark underline underline-offset-4">{useCase.action} &rarr;</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-16" aria-label="Before and after">
+      <div class="dimension-rule" aria-hidden="true"></div>
+      <p class="block-label mt-6">What changes</p>
+      <h2 class="display mt-2 text-3xl">From fragile export to pinned artifact.</h2>
+      <div class="plate mt-6 overflow-x-auto">
+        <table class="w-full text-sm min-w-[42rem]">
+          <caption class="sr-only">Common diagram workflow problems and the Etassia approach</caption>
+          <thead>
+            <tr class="border-b border-ink dark:border-ink-dark text-left">
+              <th class="py-3 px-4 block-label !tracking-[0.12em]">Typical setup</th>
+              <th class="py-3 px-4 block-label !tracking-[0.12em]">With Etassia</th>
+            </tr>
+          </thead>
+          <tbody class="font-serif">
+            {outcomes.map((row) => (
+              <tr class="border-b border-rule dark:border-rule-dark last:border-b-0 align-top">
+                <td class="py-3 px-4 text-ink-soft dark:text-ink-soft-dark">{row.before}</td>
+                <td class="py-3 px-4 text-pen dark:text-pen-dark font-medium">{row.after}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <div class="plate p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="block-label">Next step</p>
+          <h2 class="display mt-2 text-2xl">Start with your own diagram source.</h2>
+          <p class="mt-3 leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+            Try the browser playground, install the package for your runtime, or read the
+            implementation path for pinning the version triple in CI.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="/playground" class="btn btn-primary">Open the playground</a>
+          <a href="/get-started" class="btn btn-secondary">Get started</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
