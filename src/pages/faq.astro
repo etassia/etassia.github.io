@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro'
+const faqs = [
+  { q: 'Is Etassia a Mermaid replacement?', a: 'Etassia renders Mermaid and PlantUML — and a DOT subset and model-driven DIM views — through one deterministic engine with four runtime bindings. It is a rendering engine for publishing pipelines, not an interactive browser editor.' },
+  { q: 'How is Etassia different from Mermaid 13?', a: 'Mermaid 13 (December 2026) ships a DOM-free, deterministic Node renderer. Etassia’s difference is cross-runtime byte identity on Ruby, Rust, Python and TypeScript, a version triple, PlantUML/DOT/DIM in the same engine, static SVG Tiny 1.2 validated against the Metanorma profile, and accessible metadata emitted by the renderer.' },
+  { q: 'Do I need a browser, JVM or Graphviz binary?', a: 'No. Mermaid and PlantUML sources render in-process in Ruby, Rust, Python or WebAssembly; no Chromium, JVM or Graphviz executable is required.' },
+  { q: 'What format does Etassia output?', a: 'Static SVG Tiny 1.2 (version="1.2" baseProfile="tiny"), suitable for standards and documentation pipelines. PNG/PDF conversion belongs to the surrounding publication pipeline.' },
+  { q: 'What is the version triple?', a: 'The document/interchange version, the layout engine version and algorithm (elkr 0.2.0 layered), and the renderer/runtime version. etassia_version reports it as JSON; etassia version prints it.' },
+  { q: 'Can an AI agent use Etassia?', a: 'Yes: the engine exposes a C ABI, wasm exports, Ruby/Python/TypeScript bindings and a CLI. Render, hash and compare outputs to verify generated diagrams. MCP and agent-skill distribution are planned.' },
+  { q: 'What is DIM?', a: 'The Diagram Interchange Model 0.1 is a versioned boundary between model-holding tools (XML Schema, JSON Schema, UML, EXPRESS) and the diagram engine. The model tool owns semantics; Etassia owns layout and SVG.' },
+  { q: 'Is the site’s comparison fair?', a: 'Yes — it is dated, versioned and candid about competitor strengths. See Compare for the as-of date and version numbers; we update it as tools release new capabilities.' },
+]
+---
+<Layout
+  title="FAQ — Etassia"
+  description="Frequently asked questions about Etassia: Mermaid 13, PlantUML, DOT, DIM, SVG Tiny 1.2, version triple, accessibility and AI workflows."
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+    <header class="max-w-3xl">
+      <p class="block-label">FAQ</p>
+      <h1 class="display mt-3 text-4xl leading-tight">Questions, answered directly.</h1>
+      <p class="mt-5 leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+        Practical answers for teams evaluating Etassia against Mermaid, PlantUML, Graphviz,
+        D2, Structurizr or a hosted diagram service.
+      </p>
+    </header>
+    <div class="mt-10 space-y-4">
+      {faqs.map((item) => (
+        <details class="plate p-5">
+          <summary class="display text-lg cursor-pointer">{item.q}</summary>
+          <p class="mt-3 leading-relaxed text-ink-soft dark:text-ink-soft-dark">{item.a}</p>
+        </details>
+      ))}
+    </div>
+    <p class="mt-8 text-sm">
+      <a href="/compare" class="text-pen dark:text-pen-dark underline underline-offset-2">Compare engines</a>
+      &middot; <a href="/proof" class="text-pen dark:text-pen-dark underline underline-offset-2">Proof</a>
+      &middot; <a href="/get-started" class="text-pen dark:text-pen-dark underline underline-offset-2">Get started</a>
+    </p>
+  </article>
+</Layout>

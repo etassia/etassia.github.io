@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+<Layout
+  title="Security — Etassia renderer security posture"
+  description="Etassia renders diagrams without a browser, JVM or JavaScript evaluation, with confined includes, checksummed grammar artifacts and fuzzing."
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-14 prose">
+    <p class="block-label">Security</p>
+    <h1 class="display !mt-3 text-4xl leading-tight">A small attack surface is a feature.</h1>
+    <p class="!text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+      Rendering documentation should not require a browser engine, a JVM, or a network call.
+      Etassia is a deterministic parser and SVG emitter: no scripts are executed, no external
+      process is spawned, and no browser sandbox is needed.
+    </p>
+
+    <h2>Design boundaries</h2>
+    <ul>
+      <li>No <code>foreignObject</code> HTML dependency; output is static SVG Tiny 1.2.</li>
+      <li>No JavaScript evaluation in the Ruby or Rust rendering paths.</li>
+      <li>No browser or JVM process for rendering; mmdc/Mermaid CLI Chromium is not required.</li>
+      <li>PlantUML <code>!include</code> resolution is confined to the source directory and explicit include paths.</li>
+      <li>Grammar artifacts are compiled ahead of time and checksummed.</li>
+      <li>Click callbacks are never executed; only href anchor links are emitted.</li>
+      <li>Python and Ruby packages publish through their registries; RubyGems uses Trusted Publishing (OIDC).</li>
+    </ul>
+
+    <h2>Verification and hardening</h2>
+    <ul>
+      <li>Parser/render fuzz harnesses run in CI (<code>etassia/fuzz-corpus</code> workflow).</li>
+      <li>Frontmatter and directive inputs are bounded against nesting, alias expansion and oversized numbers.</li>
+      <li>Golden byte-identity tests catch unintended output changes and supply-chain drift.</li>
+      <li>Generated SVG is validated against the Metanorma svg_conform profile.</li>
+    </ul>
+
+    <h2>Honest limits</h2>
+    <p>
+      Etassia is not a sandbox for arbitrary plugins: a notation plugin is trusted code, and
+      PlantUML include paths are a host configuration boundary. Resource-limit and structured
+      diagnostic hardening is tracked as follow-up work; report security issues privately to the
+      maintainers through the repository security policy rather than in a public issue.
+    </p>
+
+    <p class="!mt-8">
+      <a href="/conformance" class="text-pen dark:text-pen-dark underline underline-offset-2">Conformance</a>
+      &middot; <a href="/proof" class="text-pen dark:text-pen-dark underline underline-offset-2">Proof</a>
+      &middot; <a href="/accessibility" class="text-pen dark:text-pen-dark underline underline-offset-2">Accessibility</a>
+    </p>
+  </article>
+</Layout>

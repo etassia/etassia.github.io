@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+<Layout
+  title="Accessibility — Etassia SVG accessibility metadata"
+  description="Etassia emits role=img, ARIA references, title and description from accTitle/accDescr, and clickable link anchors for accessible SVG figures."
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-14 prose">
+    <p class="block-label">Accessibility</p>
+    <h1 class="display !mt-3 text-4xl leading-tight">Accessible figures by default.</h1>
+    <p class="!text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+      A diagram in a standards document is an image with a name and a description. Etassia
+      emits that metadata in the SVG itself instead of leaving it to a post-export step.
+    </p>
+
+    <h2>What every root SVG carries</h2>
+    <ul>
+      <li><code>role="img"</code> on the SVG root.</li>
+      <li><code>aria-labelledby="chart-title"</code> and <code>aria-describedby="chart-desc"</code> when accessibility text is present.</li>
+      <li><code>&lt;title id="chart-title"&gt;</code> from Mermaid <code>accTitle:</code>.</li>
+      <li><code>&lt;desc id="chart-desc"&gt;</code> from Mermaid <code>accDescr:</code>, including multiline block descriptions.</li>
+    </ul>
+
+    <h2>Links</h2>
+    <p>
+      Mermaid flowchart and class URL actions emit an SVG anchor element around the node group,
+      with tooltip/target handling. PlantUML <code>[[url]]</code> link text elements are emitted
+      as anchors as well. Callbacks are never executed; only href links are emitted.
+    </p>
+
+    <h2>Role choice: <code>img</code> vs <code>graphics-document</code></h2>
+    <p>
+      <code>role="img"</code> gives static figures one accessible name and a description, which
+      matches how standards figures are consumed in documents and PDF pipelines. It intentionally
+      flattens child shapes for assistive technology. Explorable or interactive diagrams, where
+      individual nodes would need their own focusable semantics, are a different accessibility
+      contract and are not what the static SVG output targets.
+    </p>
+
+    <h2>Standards context and limits</h2>
+    <p>
+      The publishing baseline is WCAG 2.2 AA (ISO/IEC 40500:2025) and EN 301 549 V4.1.1; tagged
+      PDF output additionally follows PDF/UA-2 (ISO 14289-2:2024). SVG-AAM 1.0 and
+      Graphics-ARIA are still Working Drafts, so Etassia documents its mapping rather than
+      claiming conformance to a draft. SVG metadata does not by itself make a PDF/UA-2
+      conformant PDF; the PDF wrapper must preserve the structure and alternative text.
+    </p>
+
+    <p class="!mt-8">
+      <a href="/conformance" class="text-pen dark:text-pen-dark underline underline-offset-2">See conformance</a>
+      or <a href="/proof" class="text-pen dark:text-pen-dark underline underline-offset-2">inspect the proof checks</a>.
+    </p>
+  </article>
+</Layout>

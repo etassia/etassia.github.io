@@ -19,7 +19,8 @@ describe("Etassia site positioning and information architecture", () => {
     assert.ok(index.includes("Turn diagrams into reproducible build artifacts."));
     assert.ok(index.includes("byte-identical output on Ruby, Rust, Python, and TypeScript"));
     assert.ok(index.includes("Open the playground"));
-    assert.ok(index.includes("href: '/why'"));
+    assert.ok(index.includes("href: '/proof'"));
+    assert.ok(index.includes("href: '/conformance'"));
     assert.ok(index.includes('href="/compare"'));
   });
 
@@ -56,5 +57,23 @@ describe("Etassia site positioning and information architecture", () => {
     assert.ok(layout.includes("deterministic diagram engine for standards-grade documentation"));
     assert.ok(footer.includes("etassia_version"));
     assert.ok(footer.includes("Compare engines"));
+  });
+
+  it("adds proof, conformance, accessibility, security and FAQ evidence pages", () => {
+    const proof = read("src/pages/proof.astro");
+    const conformance = read("src/pages/conformance.astro");
+    const accessibility = read("src/pages/accessibility.astro");
+    const security = read("src/pages/security.astro");
+    const faq = read("src/pages/faq.astro");
+    const footer = read("src/components/AppFooter.astro");
+
+    assert.ok(proof.includes("etassia_version"));
+    assert.ok(conformance.includes("SVG Tiny 1.2"));
+    assert.ok(accessibility.includes("accTitle"));
+    assert.ok(security.includes("!include"));
+    assert.ok(faq.includes("Mermaid 13"));
+    for (const route of ["/proof", "/conformance", "/accessibility", "/security", "/faq"]) {
+      assert.ok(footer.includes(`href: '${route}'`), `footer links ${route}`);
+    }
   });
 });
