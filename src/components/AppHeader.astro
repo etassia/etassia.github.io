@@ -1,11 +1,11 @@
 ---
-import { ClientRouter } from 'astro:transitions'
-
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/'
 
 const isActive = (to: string) => pathname === to || pathname.startsWith(to + '/')
 
 const links = [
+  { to: '/why', label: 'Why Etassia' },
+  { to: '/compare', label: 'Compare' },
   { to: '/syntax', label: 'Syntax' },
   { to: '/playground', label: 'Playground' },
   { to: '/about', label: 'About' },

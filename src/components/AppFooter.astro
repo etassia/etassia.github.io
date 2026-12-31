@@ -10,6 +10,8 @@ const runtimeLinks = [
 ]
 
 const siteLinks = [
+  { href: '/why', label: 'Why Etassia' },
+  { href: '/compare', label: 'Compare engines' },
   { href: '/syntax', label: 'Diagram syntaxes' },
   { href: '/playground', label: 'Playground' },
   { href: '/about', label: 'About' },
@@ -25,11 +27,11 @@ const siteLinks = [
       <div class="min-w-0">
         <p class="block-label">Etassia &mdash; from the Greek &#7940;&#954;&#964;&#940;&#963;&#963;&#969;, drawn up in formation</p>
         <p class="mt-3 max-w-md leading-relaxed text-ink-soft dark:text-ink-soft-dark">
-          Etassia is a diagram-rendering engine. It reads diagram sources written in the Mermaid
-          and PlantUML syntax families and produces SVG output that is byte-identical across the
-          Ruby, Rust, Python, and WebAssembly runtimes.
+          Etassia is the deterministic diagram engine for standards-grade documentation: it turns
+          Mermaid and PlantUML sources into reproducible, accessible, standards-conformant SVG
+          with byte-identical output across Ruby, Rust, Python, and WebAssembly.
         </p>
-        <p class="hash-label mt-3">native boundary: etassia_render · etassia_detect · etassia_free</p>
+        <p class="hash-label mt-3">one C ABI: etassia_render · etassia_render_dim · etassia_version</p>
       </div>
 
       <div>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { GOLDEN_CASE_COUNT } from '../data/samples'
 
 const runtimes = [
   {
@@ -47,7 +48,7 @@ const repos = [
 ---
 <Layout
   title="About — Etassia"
-  description="The etymology, origin, mission and ecosystem of Etassia, a diagram-rendering engine for the Mermaid and PlantUML syntaxes that produces byte-identical SVG on four runtimes."
+  description="The etymology, origin, mission and ecosystem of Etassia, the deterministic diagram engine for standards-grade documentation that produces byte-identical SVG on four runtimes."
 >
   <article class="max-w-3xl mx-auto px-4 sm:px-6 py-14 prose">
     <header class="mb-14">
@@ -117,9 +118,9 @@ const repos = [
         and grew a second syntax family when the PlantUML notation joined the engine.
         The implementation was then ported to Rust, diagram type by diagram type, with a hand-ported
         renderer for every type in the native set. The correctness measure of the port is strict:
-        on a golden corpus of 1,206 cases, the SVG the Rust runtime produces is byte-identical to
-        the SVG the Ruby reference implementation produces, which removes any question of whether
-        the two engines &ldquo;look the same&rdquo;.
+        on a golden corpus of {GOLDEN_CASE_COUNT.toLocaleString('en-US')} cases, the SVG produced on
+        Ruby, Rust, Python and WebAssembly is byte-identical, which removes any question of whether
+        the runtimes &ldquo;look the same&rdquo;.
       </p>
     </section>
 
@@ -129,16 +130,19 @@ const repos = [
         Etassia is designed to meet the needs of documentation pipelines that must render diagrams
         deterministically and in their own language. The engine keeps one parse artifact, compiled
         ahead of time and checksummed, so that parsing does not drift between deployments. It keeps
-        one native boundary, a C ABI of three functions, so that adding a runtime binding is a thin
-        act of binding rather than a reimplementation. And it measures every renderer against the
-        reference implementation on the golden corpus, so that identical input yields identical
-        SVG on Ruby, Rust, Python and WebAssembly.
+        one native boundary, a compact C ABI for rendering, detection, DIM and the version triple,
+        so that adding a runtime binding is a thin act of binding rather than a reimplementation.
+        And it measures every renderer against the reference implementation on the golden corpus,
+        so that identical input yields identical SVG on Ruby, Rust, Python and WebAssembly.
       </p>
       <p class="mt-4 leading-relaxed">
         The syntax surface is organized as a notation registry, in which each syntax family claims
         and parses its own sources behind one interface. The Mermaid and PlantUML families are the
         members of this registry, and a new family is a registration rather than a change to the
-        engine.
+        engine. Output is static SVG 1.2 validated against the Metanorma svg_conform profile and
+        carries accessibility metadata — role, ARIA references and title/description from
+        accTitle/accDescr — so a rendered figure belongs in a standards document rather than only
+        on a slide.
       </p>
       <p class="mt-4 leading-relaxed">
         The registry is designed to stay open in two directions. Diagrams are not only written;
@@ -156,7 +160,8 @@ const repos = [
         the Rust runtime has no renderer yet are detected and reported through the Unported error
         class, which the bindings translate into a fallback call to the reference Ruby
         implementation; the syntax page names the types that are in this state in the current
-        release.
+        release. Every drawing is reproducible within its reported version triple, the document,
+        layout engine and renderer versions the ABI exposes through <code>etassia_version</code>.
       </p>
     </section>
 
