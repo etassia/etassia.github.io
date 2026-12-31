@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+<Layout
+  title="Benchmarks — Etassia against current SOTA renderers"
+  description="Dated benchmark methodology and version matrix for Etassia, Mermaid 13, PlantUML 1.2026.10, Graphviz 16.1.3, D2 0.12 and Structurizr."
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-14 prose">
+    <p class="block-label">Benchmarks</p>
+    <h1 class="display !mt-3 text-4xl leading-tight">Measured, dated and reproducible.</h1>
+    <p class="!text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+      Etassia benchmarks measure startup, single-diagram render time, batch throughput,
+      peak memory and install size on fixed hardware with versioned toolchains. The
+      detailed baseline run and raw report live in
+      <a href="https://github.com/etassia/etassia/blob/main/docs/PERFORMANCE_BENCHMARK.adoc">docs/PERFORMANCE_BENCHMARK.adoc</a>;
+      the harness is <code>rake benchmark</code>.
+    </p>
+
+    <h2>Current SOTA baseline (versioned)</h2>
+    <table>
+      <thead><tr><th>Engine</th><th>Version</th><th>Mode measured</th></tr></thead>
+      <tbody>
+        <tr><td>Etassia</td><td>0.1.4</td><td>Ruby reference + Rust native + wasm</td></tr>
+        <tr><td>Mermaid.js</td><td>13.0.0</td><td>DOM-free deterministic Node renderer (no Chromium claim)</td></tr>
+        <tr><td>PlantUML</td><td>1.2026.10</td><td>pinned JAR, headless JVM</td></tr>
+        <tr><td>Graphviz</td><td>16.1.3</td><td>dot CLI</td></tr>
+        <tr><td>D2</td><td>0.12</td><td>CLI default layout</td></tr>
+        <tr><td>Structurizr</td><td>vNext</td><td>CLI export</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Method</h2>
+    <ul>
+      <li>Single-diagram and startup timings: 10 iterations per case, averaged.</li>
+      <li>Batch rendering: one timed pass over 50 diagrams.</li>
+      <li>Memory: peak RSS from the process boundary.</li>
+      <li>Hardware, OS, Ruby/Node/JVM versions and tool pins are recorded with each run.</li>
+      <li>Vendor numbers are not copied into Etassia results; every competitor number is measured in the same harness.</li>
+    </ul>
+
+    <h2>Honest scope</h2>
+    <p>
+      An older run in the report used mermaid-cli 11.12.0 / Chromium and is kept only as a
+      historical baseline. Mermaid 13 deterministic Node mode, PlantUML 1.2026.10 and
+      Graphviz 16.1.3 are re-measured on the same hardware before being cited as current;
+      the version matrix above records the exact tool identities being compared.
+    </p>
+
+    <p class="!mt-8">
+      <a href="/proof" class="text-pen dark:text-pen-dark underline underline-offset-2">Proof</a>
+      &middot; <a href="/conformance" class="text-pen dark:text-pen-dark underline underline-offset-2">Conformance</a>
+      &middot; <a href="/compare" class="text-pen dark:text-pen-dark underline underline-offset-2">Compare engines</a>
+    </p>
+  </article>
+</Layout>
