@@ -4,10 +4,12 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/'
 const isActive = (to: string) => pathname === to || pathname.startsWith(to + '/')
 
 const links = [
-  { to: '/why', label: 'Why Etassia' },
+  { to: '/why', label: 'Why' },
+  { to: '/use-cases', label: 'Use cases' },
   { to: '/compare', label: 'Compare' },
   { to: '/syntax', label: 'Syntax' },
   { to: '/playground', label: 'Playground' },
+  { to: '/get-started', label: 'Get started' },
   { to: '/about', label: 'About' },
 ]
 ---

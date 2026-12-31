@@ -1,0 +1,137 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const installs = [
+  { name: 'Ruby', cmd: 'gem install etassia' },
+  { name: 'Ruby native', cmd: 'gem install etassia-native' },
+  { name: 'Rust', cmd: 'cargo add etassia' },
+  { name: 'Python', cmd: 'pip install etassia' },
+  { name: 'TypeScript / JavaScript', cmd: 'npm install etassia' },
+]
+
+const rubyExample = `require "etassia"
+svg = Etassia.render("flowchart TD\\n  A[Start] --> B[End]")
+File.write("diagram.svg", svg)`
+
+const pythonExample = `from etassia import render
+svg = render("flowchart TD\\n  A[Start] --> B[End]")
+Path("diagram.svg").write_text(svg)`
+
+const tsExample = `import { render } from "etassia";
+const svg = render("flowchart TD\\n  A[Start] --> B[End]");
+fs.writeFileSync("diagram.svg", svg);`
+
+const tripleExample = `{
+  "document": "0.1",
+  "layout_engine": "elkr",
+  "layout_engine_version": "0.2.0",
+  "algorithm": "layered",
+  "renderer": "etassia",
+  "renderer_version": "0.2.1",
+  "runtime": "rust",
+  "triple": {
+    "document": "0.1",
+    "layout_engine": { "name": "elkr", "version": "0.2.0", "algorithm": "layered" },
+    "renderer": { "name": "etassia", "version": "0.2.1", "runtime": "rust" }
+  }
+}`
+
+const ciExample = `# Pin the engine version in your lockfile / submodule, then in CI:
+- run: bundle exec rspec
+- run: bundle exec etassia render figure.mmd -o figure.svg
+- run: etassia version  # prints version triple JSON`
+---
+<Layout
+  title="Get started — Etassia"
+  description="Install Etassia for Ruby, Rust, Python or TypeScript, render your first diagram, and pin the version triple in CI."
+>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 py-14">
+    <header class="max-w-3xl">
+      <p class="block-label">Get started</p>
+      <h1 class="display mt-3 text-4xl sm:text-5xl leading-tight">Start with a source. Ship a pinned artifact.</h1>
+      <p class="mt-6 text-lg leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+        Install the package for your language, render Mermaid or PlantUML source in-process, and
+        record the version triple with the drawing. No browser or JVM is needed.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/playground" class="btn btn-primary">Try the playground</a>
+        <a href="/use-cases" class="btn btn-secondary">See use cases</a>
+      </div>
+    </header>
+
+    <section class="mt-14">
+      <p class="block-label">1 · Install</p>
+      <h2 class="display mt-2 text-2xl">One engine, every registry.</h2>
+      <div class="plate mt-5 overflow-x-auto">
+        <table class="w-full text-sm min-w-[32rem]">
+          <caption class="sr-only">Install commands by runtime</caption>
+          <tbody class="font-mono">
+            {installs.map((item) => (
+              <tr class="border-b border-rule dark:border-rule-dark last:border-b-0">
+                <td class="py-3 px-4 font-sans font-medium whitespace-nowrap">{item.name}</td>
+                <td class="py-3 px-4 text-pen dark:text-pen-dark">{item.cmd}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-14">
+      <p class="block-label">2 · Render</p>
+      <h2 class="display mt-2 text-2xl">Same source, same bytes.</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5">
+        <div class="plate overflow-hidden">
+          <div class="title-block !border-t-0 !border-b border-rule dark:border-rule-dark"><span class="field"><span class="block-label">Ruby</span></span></div>
+          <pre class="p-4 text-xs leading-relaxed overflow-x-auto"><code>{rubyExample}</code></pre>
+        </div>
+        <div class="plate overflow-hidden">
+          <div class="title-block !border-t-0 !border-b border-rule dark:border-rule-dark"><span class="field"><span class="block-label">Python</span></span></div>
+          <pre class="p-4 text-xs leading-relaxed overflow-x-auto"><code>{pythonExample}</code></pre>
+        </div>
+        <div class="plate overflow-hidden">
+          <div class="title-block !border-t-0 !border-b border-rule dark:border-rule-dark"><span class="field"><span class="block-label">TypeScript</span></span></div>
+          <pre class="p-4 text-xs leading-relaxed overflow-x-auto"><code>{tsExample}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-14">
+      <p class="block-label">3 · Pin</p>
+      <h2 class="display mt-2 text-2xl">Record the version triple.</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+        The ABI exports <code class="font-mono text-sm">etassia_version</code> and
+        <code class="font-mono text-sm">etassia_version_triple</code>. Pin the document, layout
+        engine and renderer versions in the artifacts your pipeline produces.
+      </p>
+      <pre class="plate mt-5 p-4 text-xs leading-relaxed overflow-x-auto"><code>{tripleExample}</code></pre>
+    </section>
+
+    <section class="mt-14">
+      <p class="block-label">4 · Automate</p>
+      <h2 class="display mt-2 text-2xl">Put it in CI.</h2>
+      <pre class="plate mt-5 p-4 text-xs leading-relaxed overflow-x-auto"><code>{ciExample}</code></pre>
+    </section>
+
+    <section class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="plate p-6">
+        <p class="block-label">Model-driven?</p>
+        <h2 class="display mt-2 text-xl">Start from DIM.</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+          If a schema or model tool owns the semantics, emit a DIM 0.1 document and render it
+          through the native runtime.
+        </p>
+        <a href="/syntax" class="mt-4 inline-block text-sm font-medium text-pen dark:text-pen-dark underline underline-offset-4">Browse syntaxes &rarr;</a>
+      </div>
+      <div class="plate p-6">
+        <p class="block-label">Questions?</p>
+        <h2 class="display mt-2 text-xl">Compare and decide.</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft dark:text-ink-soft-dark">
+          See how Etassia differs from Mermaid.js, PlantUML, Graphviz, D2 and Structurizr, and
+          read the honest scope boundaries.
+        </p>
+        <a href="/compare" class="mt-4 inline-block text-sm font-medium text-pen dark:text-pen-dark underline underline-offset-4">Compare engines &rarr;</a>
+      </div>
+    </section>
+  </article>
+</Layout>
