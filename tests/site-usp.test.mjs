@@ -59,6 +59,31 @@ describe("Etassia site positioning and information architecture", () => {
     assert.ok(footer.includes("Compare engines"));
   });
 
+  it("gives blog posts BlogPosting and BreadcrumbList JSON-LD with a reader address", () => {
+    const layout = read("src/layouts/BlogPost.astro");
+
+    for (const token of [
+      "'@type': 'BlogPosting'",
+      "'@type': 'BreadcrumbList'",
+      "datePublished",
+      "dateModified",
+      "author",
+      "publisher",
+      "image",
+      "mainEntityOfPage",
+    ]) {
+      assert.ok(layout.includes(token), `BlogPost layout carries ${token}`);
+    }
+    for (const file of [
+      "src/pages/blog/2026-12-09-introducing-etassia.md",
+      "src/pages/blog/2027-01-01-year-in-review.md",
+    ]) {
+      const post = read(file);
+      assert.match(post, /publishedAt: "\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}"/);
+      assert.match(post, /\b(you|your)\b/i, `${file} addresses the reader`);
+    }
+  });
+
   it("adds proof, conformance, accessibility, security and FAQ evidence pages", () => {
     const proof = read("src/pages/proof.astro");
     const conformance = read("src/pages/conformance.astro");

@@ -6,6 +6,8 @@ interface Props {
     title?: string
     description?: string
     date?: string
+    publishedAt?: string
+    updatedAt?: string
     authors?: string[]
   }
 }
@@ -19,10 +21,90 @@ const formattedDate = frontmatter.date
       timeZone: 'UTC',
     })
   : undefined
+
+const site = Astro.site ?? new URL('https://www.etassia.org')
+const siteOrigin = site.toString().replace(/\/$/, '')
+const canonical = new URL(Astro.url.pathname, site).toString()
+const ogImage = new URL('/og.png', site).toString()
+const datePublished =
+  frontmatter.publishedAt ??
+  (frontmatter.date ? `${frontmatter.date}T00:00:00+08:00` : undefined)
+const dateModified = frontmatter.updatedAt ?? datePublished
+const authorUrl = `${siteOrigin}/about/`
+const authors = frontmatter.authors?.length
+  ? frontmatter.authors
+  : ['Etassia Team']
+const articleJsonLd = frontmatter.title
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: frontmatter.title,
+      description: frontmatter.description,
+      datePublished,
+      dateModified,
+      author: authors.map((name) => ({
+        '@type': 'Organization',
+        name,
+        url: authorUrl,
+      })),
+      publisher: {
+        '@type': 'Organization',
+        name: 'Etassia',
+        url: `${siteOrigin}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteOrigin}/favicon.svg`,
+        },
+      },
+      image: {
+        '@type': 'ImageObject',
+        url: ogImage,
+        width: 1200,
+        height: 630,
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonical,
+      },
+      url: canonical,
+    }
+  : undefined
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${siteOrigin}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Blog',
+      item: `${siteOrigin}/blog/`,
+    },
+    ...(frontmatter.title
+      ? [
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: frontmatter.title,
+            item: canonical,
+          },
+        ]
+      : []),
+  ],
+}
+const structuredData = articleJsonLd
+  ? [articleJsonLd, breadcrumbJsonLd]
+  : [breadcrumbJsonLd]
 ---
 <Layout
   title={frontmatter.title ? `${frontmatter.title} — Etassia` : 'Etassia'}
   description={frontmatter.description}
+  jsonLd={structuredData}
 >
   <article class="max-w-3xl mx-auto px-4 sm:px-6 py-14 prose">
     <header class="mb-10">

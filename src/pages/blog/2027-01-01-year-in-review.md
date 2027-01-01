@@ -1,13 +1,24 @@
 ---
 layout: ../../layouts/BlogPost.astro
 date: 2027-01-01
+publishedAt: "2027-01-01T02:26:14+08:00"
+updatedAt: "2027-01-02T00:34:18+08:00"
 authors:
   - Etassia Team
 title: "Etassia: 2026 in review and the 2027 programme"
 description: "The Etassia team wishes the community a happy New Year. In 2026 Etassia was introduced as a diagram rendering engine that produces SVG in-process across four runtimes — a Ruby reference implementation, a Rust engine, and Python and TypeScript bindings over one C ABI — held to byte-identical output on a golden corpus that grew from 1,206 to 1,923 cases. The year added Graphviz DOT, Mermaid theme handling, the version triple, the MCP server and the GitHub Action; the 2027 programme, its ordered work list and the boundaries that remain are stated in the open."
 ---
 
-As 2026 closes and 2027 begins, the Etassia team thanks everyone who used the engine, the Ruby gem and the bindings, reviewed the compatibility and conformance records, and reported findings during the year, and wishes the community a happy New Year. The year introduced Etassia on 2026-12-09 as a diagram rendering engine that reads diagram sources in the Mermaid and PlantUML syntax families and produces SVG in process, in four runtimes held to byte-identical output on a golden corpus that grew from 1,206 cases at the introduction to 1,923 cases at the turn of the year.
+As 2026 closes and 2027 begins, we thank everyone who used the engine, the
+Ruby gem and the bindings, reviewed the compatibility and conformance
+records, and reported findings during the year, and we wish you a happy New
+Year. The year introduced Etassia on 2026-12-09 as a diagram rendering
+engine that reads diagram sources in the Mermaid and PlantUML syntax
+families and produces SVG in process, in four runtimes held to byte-identical
+output on a golden corpus that grew from 1,206 cases at the introduction to
+1,923 cases at the turn of the year. If you are planning a 2027 diagram
+pipeline, this review records what we shipped in 2026 and the limits you
+should know about before you rely on it.
 
 ## The year 2026 introduced Etassia and its four runtimes
 
@@ -42,18 +53,25 @@ The interchange work has its own 2027 document. DIM 0.1 is the boundary between 
 
 ## The boundaries that remain are recorded with the work
 
-The project states the limits of the current releases in the same place as the accomplishments. The output baseline is **SVG Tiny 1.2**, the W3C Recommendation, and not a claim of a full SVG 2 implementation; SVG 2 is a Candidate Recommendation snapshot (2026-10-06) that the project tracks separately. An Etassia SVG carries its accessible name and description, but no claim is made that an SVG alone makes a PDF/UA-2 conformant document, and Etassia does not convert SVG to PDF itself. Cross-OS byte identity is pinned per platform and version triple — host `libm` differences can move coordinates between macOS, Linux and Windows — so the platform is part of a pinned build environment.
+We state the limits of the current releases in the same place as the
+accomplishments, so you can judge whether your inputs are covered before you
+depend on them. The output baseline is **SVG Tiny 1.2**, the W3C Recommendation, and not a claim of a full SVG 2 implementation; SVG 2 is a Candidate Recommendation snapshot (2026-10-06) that the project tracks separately. An Etassia SVG carries its accessible name and description, but no claim is made that an SVG alone makes a PDF/UA-2 conformant document, and Etassia does not convert SVG to PDF itself. Cross-OS byte identity is pinned per platform and version triple — host `libm` differences can move coordinates between macOS, Linux and Windows — so the platform is part of a pinned build environment.
 
 The notation families cover documented subsets. PlantUML carries 15 kinds, and **BPMN is not carried**; the PlantUML Python preprocessor is rejected explicitly. PlantUML Salt and PlantUML Data are carried by the Ruby reference implementation, and the Ruby pipeline has no DIM renderer — DIM renders through the optional native engine. In the Rust runtime, the detector's `error` and unrecognized (`unknown`) sources report the structured `Unported` condition, which the Ruby binding translates into a fallback call to the reference implementation and the Python and TypeScript bindings surface as `Unported` or `UnportedError`. The gap report records that 133 of 350 oracle-invalid cases still render, that 11 layout-parity geometry mismatches remain open, and that the oracle pins still target Mermaid 13.0.0 and PlantUML 1.2026.10. The coverage policy is explicit: a diagram type moves from declined to carried only with reference corpus evidence and byte-parity tests in the runtimes that claim it.
 
 ## The Etassia team thanks the community and wishes a happy New Year
 
-The Etassia team is grateful to the users who rendered their diagrams with the gem, the crate and the bindings, to the reviewers who checked the compatibility and conformance records, and to the contributors who filed issues and pull requests during the year. The team wishes the community a happy New Year and a productive 2027. The project enters the year with the same rule that guided its first release: measured evidence and complete sentences about limits come before claims.
+We are grateful to the users who rendered their diagrams with the gem, the
+crate and the bindings, to the reviewers who checked the compatibility and
+conformance records, and to the contributors who filed issues and pull
+requests during the year. We wish you a happy New Year and a productive 2027.
+We enter the year with the same rule that guided our first release: measured
+evidence and complete sentences about limits come before claims.
 
 ## Where to start
 
 - Website: [etassia.org](https://www.etassia.org), the [proof page](/proof/), the [conformance record](/conformance/), the [syntax reference](/syntax/), the [accessibility model](/accessibility/), the [security notes](/security/), the [FAQ](/faq/) and the [getting-started guide](/get-started/).
-- Install a runtime:
+- Install the runtime you need:
 
 ```sh
 gem install etassia
