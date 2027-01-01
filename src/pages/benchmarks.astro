@@ -29,6 +29,13 @@ import Layout from '../layouts/Layout.astro'
       </tbody>
     </table>
 
+    <h2>Measured snapshot</h2>
+    <p>Apple M1 Max, Node 24.24.0, 2027-01-01: Etassia 0.1.4 wasm rendered a simple flowchart
+      in ~0.31 ms warm (~1.66 s first render including wasm instantiation; module import ~8 ms).
+      Mermaid 13.0.0 deterministic Node rendered the same source in ~40.2 ms warm (~2.40 s first
+      render; import ~2.14 s). These are repeatable single-process measurements; the full table
+      below records the tool versions and method.</p>
+
     <h2>Method</h2>
     <ul>
       <li>Single-diagram and startup timings: 10 iterations per case, averaged.</li>
