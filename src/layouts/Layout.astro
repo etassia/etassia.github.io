@@ -8,16 +8,21 @@ interface Props {
   title?: string
   description?: string
   noindex?: boolean
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[]
 }
 
 const {
   title = 'Etassia — deterministic diagram engine for standards-grade documentation',
   description = 'Etassia turns Mermaid, PlantUML, DOT and DIM into reproducible, accessible, standards-conformant SVG with byte-identical output on Ruby, Rust, Python, and TypeScript.',
   noindex = false,
+  jsonLd: extraJsonLd,
 } = Astro.props
 
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const ogImage = new URL('/og.png', Astro.site)
+const extraJsonLdDocuments = extraJsonLd
+  ? Array.isArray(extraJsonLd) ? extraJsonLd : [extraJsonLd]
+  : []
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -59,6 +64,9 @@ const jsonLd = {
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  {extraJsonLdDocuments.map((data) => (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
+  ))}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="theme-color" content="#eef1ec" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#141916" media="(prefers-color-scheme: dark)" />

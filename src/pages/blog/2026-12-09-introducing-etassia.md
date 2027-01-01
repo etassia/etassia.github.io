@@ -1,6 +1,8 @@
 ---
 layout: ../../layouts/BlogPost.astro
 date: 2026-12-09
+publishedAt: "2026-12-09T16:41:51+08:00"
+updatedAt: "2027-01-02T00:34:18+08:00"
 authors:
   - Etassia Team
 title: "Etassia: diagram rendering in-process, byte-identical across runtimes"
@@ -11,11 +13,12 @@ Diagrams became code more than a decade ago: a flowchart is written as a
 handful of lines of source, committed beside the code it documents, reviewed
 in the same pull request, and regenerated on demand. The rendering of that
 source, however, has remained attached to the JavaScript toolchain in which
-the diagram languages were born. A build pipeline in Ruby, Python, Rust, or
-any other language that needs to place a rendered diagram into a document has
-had to shell out to an external process, or to accept rendered output that
-differs between the tools that produced it. The first option couples the
-pipeline to an installed browser-grade runtime, with everything that
+the diagram languages were born. If your build pipeline is written in Ruby,
+Python, Rust, or any other language and needs to place a rendered diagram into
+a document, you have had to shell out to an external process, or to accept
+rendered output that differs between the tools that produced it. The first
+option couples the pipeline to an installed browser-grade runtime, with
+everything that
 coupling implies: a child process to spawn and reap, error surfaces that
 flatten parse failures into nonzero exit codes, and an operating
 environment that must be provisioned identically on every machine where the
@@ -44,8 +47,8 @@ corpus of 1,206 Mermaid cases and requires byte-identical SVG across
 runtimes, so that a diagram rendered in a Rust-backed build is indistinguishable
 from the same diagram rendered in pure Ruby.
 
-The engine grew out of the publication pipelines that its maintainers operate
-for standards-development organizations, where documents assemble figures
+The engine grew out of the publication pipelines that we operate for
+standards-development organizations, where documents assemble figures
 from diagram sources at build time, where a build runs on every editor's
 machine before it runs in the release pipeline, and where a rendering that
 changes between those runs is a conformance problem, not an inconvenience.
@@ -89,7 +92,7 @@ A build pipeline needs its failures to be legible, and the engine treats an
 unrenderable source as output rather than as an exception. The `error` type
 is registered alongside the real diagram types: a source that cannot be
 parsed or that names an unrenderable type produces a rendered diagnostic —
-an SVG that states what failed and why — instead of aborting the build with
+an SVG that states what failed and why — instead of aborting your build with
 a stack trace. The diagnostic render flows through the same pipeline as a
 successful one, which means it lands in the document at the position where
 the failed diagram was requested, in review builds as visibly as in final
@@ -176,9 +179,9 @@ The corpus is also a compatibility ledger in public. Per-type pass rates
 against the upstream Mermaid corpus are published on the project's
 compatibility documentation, and the per-type accounting in the repositories
 names the diagram types that are registered, rendered natively, or
-deliberately declined. A team evaluating Etassia for a pipeline can
-therefore determine, from published data rather than from trial and error,
-whether the diagram types it uses are covered, before adopting the engine.
+deliberately declined. If you are evaluating Etassia for a pipeline, you can
+determine from published data rather than from trial and error whether the
+diagram types you use are covered, before adopting the engine.
 
 ## SVG for publication
 
@@ -209,14 +212,14 @@ byte-identical output.
 ## Availability
 
 Etassia is developed in the open under the etassia organization, and every
-runtime is published and licensed under the BSD 2-Clause license. The Ruby
-reference implementation installs as `gem install etassia`, the native
-accelerator as `gem install etassia-native`; the Rust engine installs from
-crates.io as `cargo add etassia`; and the bindings install as `pip install
+runtime is published and licensed under the BSD 2-Clause license. You can
+install the Ruby reference implementation with `gem install etassia`, the
+native accelerator with `gem install etassia-native`, the Rust engine from
+crates.io with `cargo add etassia`, and the bindings with `pip install
 etassia` and `npm install etassia`. The packages are published under one
 name in each registry, so a pipeline's dependency declaration states the
 runtime it calls and nothing else. The grammar artifacts, the golden corpus,
 and the per-type compatibility tables are published through the
-organization's repositories and on this site, where the supported syntax can
-be browsed by diagram type and where each type's conformance status against
-the corpus is recorded as published data.
+organization's repositories and on this site, where you can browse the
+supported syntax by diagram type and see each type's conformance status
+against the corpus recorded as published data.
