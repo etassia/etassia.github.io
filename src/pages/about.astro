@@ -15,14 +15,7 @@ const runtimes = [
     pkg: 'etassia',
     registry: 'RubyGems',
     href: 'https://rubygems.org/gems/etassia',
-    note: 'The pure-Ruby reference implementation.',
-  },
-  {
-    name: 'Ruby gem',
-    pkg: 'etassia-native',
-    registry: 'RubyGems',
-    href: 'https://rubygems.org/gems/etassia-native',
-    note: 'The compiled engine as a native extension for Ruby.',
+    note: 'The Ruby reference implementation; platform builds bundle the compiled native engine.',
   },
   {
     name: 'Python package',
@@ -170,8 +163,9 @@ const repos = [
       <p class="leading-relaxed">
         Every project lives at
         <a class="text-pen dark:text-pen-dark underline underline-offset-2" href="https://github.com/etassia" target="_blank" rel="noopener noreferrer">github.com/etassia</a>.
-        The packages are published under the plain name <code>etassia</code> in each registry,
-        except the Ruby compiled-engine gem, which is named <code>etassia-native</code>.
+        The packages are published under the plain name <code>etassia</code> in each registry.
+        Platform builds of the Ruby gem bundle the compiled native engine; the source gem uses
+        the Ruby reference pipeline.
       </p>
       <div class="mt-6 space-y-4">
         <div class="plate">
