@@ -71,8 +71,7 @@ const compareRows = [
 
 const runtimes = [
   { runtime: 'Rust', pkg: 'etassia', install: 'cargo add etassia', href: 'https://crates.io/crates/etassia', role: 'The rendering runtime; checksummed parse artifacts baked into the binary.' },
-  { runtime: 'Ruby', pkg: 'etassia', install: 'gem install etassia', href: 'https://rubygems.org/gems/etassia', role: 'The pure-Ruby reference implementation every release is validated against.' },
-  { runtime: 'Ruby native', pkg: 'etassia-native', install: 'gem install etassia-native', href: 'https://rubygems.org/gems/etassia-native', role: 'The compiled engine as a shared library Ruby loads through FFI.' },
+  { runtime: 'Ruby', pkg: 'etassia', install: 'gem install etassia', href: 'https://rubygems.org/gems/etassia', role: 'The pure-Ruby reference implementation every release is validated against; platform builds bundle the compiled native engine.' },
   { runtime: 'Python', pkg: 'etassia', install: 'pip install etassia', href: 'https://pypi.org/project/etassia/', role: 'A ctypes binding over the C ABI of the shared library.' },
   { runtime: 'JavaScript', pkg: 'etassia', install: 'npm install etassia', href: 'https://www.npmjs.com/package/etassia', role: 'The engine compiled to WebAssembly, with no JavaScript-side reformatting.' },
 ]
@@ -237,11 +236,11 @@ const runtimes = [
     <h2 class="display mt-2 text-2xl">One engine, every registry.</h2>
     <p class="mt-3 max-w-2xl leading-relaxed text-ink-soft dark:text-ink-soft-dark">
       Each package carries the plain name <code class="font-mono text-sm px-1 py-0.5 rounded-plate bg-rule/50 dark:bg-rule-dark/50">etassia</code>
-      in its registry; the compiled-engine gem for Ruby is <code class="font-mono text-sm px-1 py-0.5 rounded-plate bg-rule/50 dark:bg-rule-dark/50">etassia-native</code>.
+      in its registry; platform builds of the Ruby gem bundle the compiled native engine.
     </p>
     <div class="plate mt-6 overflow-x-auto">
       <table class="w-full text-sm min-w-[44rem]">
-        <caption class="sr-only">The five Etassia packages, with install commands and registry links</caption>
+        <caption class="sr-only">The four Etassia packages, with install commands and registry links</caption>
         <thead>
           <tr class="border-b border-ink dark:border-ink-dark text-left">
             <th class="py-3 px-4 block-label !tracking-[0.12em]">Runtime</th>
